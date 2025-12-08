@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import axios from "axios";
 import { toast } from "sonner";
 import { Avatar, AvatarImage, AvatarFallback } from "../ui/avatar";
+import { Button } from "../ui/button";
 
 const Header = () => {
 
@@ -67,12 +68,14 @@ const Header = () => {
                                     <NavbarButton onClick={() => router.push('/signup')} variant="primary">Signup</NavbarButton>
                                 </>
                             ) : (
-                                <>  
+                                <>
                                     <NavbarButton onClick={() => handleUserLogout()} variant="primary">Logout</NavbarButton>
-                                    <Avatar className="w-8 h-8 border-2 border-primary cursor-pointer">
-                                        <AvatarImage src="https://i.pravatar.cc/300" />
-                                        <AvatarFallback>US</AvatarFallback>
-                                    </Avatar>
+                                    <Button variant="ghost" className="h-10 w-10 rounded-full p-0 border-2 border-gray-200 hover:border-gray-300">
+                                        <Avatar className="w-8 h-8 cursor-pointer">
+                                            <AvatarImage src="https://i.pravatar.cc" />
+                                            <AvatarFallback>US</AvatarFallback>
+                                        </Avatar>
+                                    </Button>
                                 </>
                             )}
                             <ThemeToggle />
@@ -130,10 +133,12 @@ const Header = () => {
                                         >
                                             Logout
                                         </NavbarButton>
-                                        <Avatar className="w-8 h-8 border-2 border-primary cursor-pointer">
-                                            <AvatarImage src="https://i.pravatar.cc/300" />
-                                            <AvatarFallback>US</AvatarFallback>
-                                        </Avatar>
+                                        <Button variant="ghost" className="h-10 w-10 rounded-full p-0 border-2 border-gray-200 hover:border-gray-300">
+                                            <Avatar className="w-8 h-8 cursor-pointer">
+                                                <AvatarImage src="https://i.pravatar.cc/300" />
+                                                <AvatarFallback>US</AvatarFallback>
+                                            </Avatar>
+                                        </Button>
                                     </>
                                 )}
                                 <ThemeToggle />

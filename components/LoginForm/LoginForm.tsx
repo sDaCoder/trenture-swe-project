@@ -19,7 +19,7 @@ interface LoginInputs {
 
 const LoginForm = () => {
 
-    const { 
+    const {
         register,
         handleSubmit,
         reset,
@@ -37,7 +37,8 @@ const LoginForm = () => {
             console.log("Form errors:", errors)
             reset()
             toast.success(res.data.message)
-            router.push("/plans")
+            // router.push("/plans")
+            window.location.href = "/plans"
         } catch (error: any) {
             toast.error(error?.response?.data?.error)
             console.log(error)
@@ -50,6 +51,18 @@ const LoginForm = () => {
         <>
             <Card className="w-full max-w-sm bg-transparent backdrop-blur-xl">
                 <CardHeader>
+                    <Link href="/" className="flex items-center gap-2 mx-auto mb-10 font-medium">
+                        <div className="flex size-6 items-center justify-center rounded-md">
+                            <img
+                                src="/logo2.png"
+                                alt="logo"
+                                width={32}
+                                height={32}
+                                className="dark:invert-[1]"
+                            />
+                        </div>
+                        <span>Trenture</span>
+                    </Link>
                     <CardTitle>Login to your account</CardTitle>
                     <CardDescription>
                         Enter your email below to login to your account
@@ -78,7 +91,7 @@ const LoginForm = () => {
                                         Forgot your password?
                                     </Link>
                                 </div>
-                                <Input id="password" type="password" required {...register("password")}/>
+                                <Input id="password" type="password" required {...register("password")} />
                             </Field>
                             <Field>
                                 <Button type="submit">

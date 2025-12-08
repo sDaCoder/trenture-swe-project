@@ -23,6 +23,7 @@
     "crypto-js": "^4.2.0",
     "dotenv": "^17.2.3",
     "drizzle-orm": "^0.44.7",
+    "jose": "^6.1.2",
     "jsonwebtoken": "^9.0.2",
     "lucide-react": "^0.548.0",
     "motion": "^12.23.24",

@@ -23,11 +23,8 @@ export async function POST(req: Request) {
             .select()
             .from(usersTable)
             .where(eq(usersTable.email, email))
-            .limit(1);
 
-        console.log(user);
-
-        if (!user) {
+        if (!user[0]) {
             return NextResponse.json({
                 error: "User not found"
             }, { status: 404 })
@@ -65,10 +62,10 @@ export async function POST(req: Request) {
 
         return response;
 
-    } catch (error) {
+    } catch (error: any) {
         console.log(error);
         return NextResponse.json({
-            error: "Internal Server Error"
+            error: error.message
         }, { status: 500 })
     }    
 }   

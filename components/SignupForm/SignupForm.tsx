@@ -49,8 +49,20 @@ const SignupForm = () => {
 
     return (
         <>
-            <Card className="w-full max-w-sm bg-transparent backdrop-blur-xl">
+            <Card className="w-full max-w-sm bg-transparent backdrop-blur-xl mt-8">
                 <CardHeader>
+                    <Link href="/" className="flex items-center gap-2 mx-auto mb-8 font-medium">
+                        <div className="flex size-6 items-center justify-center rounded-md">
+                            <img
+                                src="/logo2.png"
+                                alt="logo"
+                                width={32}
+                                height={32}
+                                className="dark:invert-[1]"
+                            />
+                        </div>
+                        <span>Trenture</span>
+                    </Link>
                     <CardTitle>Signup to your account</CardTitle>
                     <CardDescription>
                         Enter your email below to login to your account

@@ -23,11 +23,15 @@ export async function GET(request:NextRequest) {
             .where(eq(usersTable.userId, userId))
             .limit(1);
 
+            console.log(user);
+            
         return NextResponse.json({
             user: user[0],
             message: "User profile fetched successfully"
         }, { status: 200 })
     } catch (error: any) {
+        console.log(error);
+        
         return NextResponse.json({ error: error.message }, { status: 500 })
     }
 }
