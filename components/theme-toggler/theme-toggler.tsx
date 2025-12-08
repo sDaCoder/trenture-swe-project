@@ -13,6 +13,7 @@ import {
 
 export function ThemeToggle() {
     const { theme, setTheme, resolvedTheme } = useTheme()
+    console.log("ThemeToggle rendered on client")
 
     return (
         <DropdownMenu>
@@ -23,7 +24,7 @@ export function ThemeToggle() {
                     <span className="sr-only">Toggle theme</span>
                 </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
+            <DropdownMenuContent align="end" className="z-[70]">
                 <DropdownMenuItem
                     onClick={() => setTheme("light")}
                     className={`${(theme === "light" || (theme === "system" && resolvedTheme === "light")) ? "font-bold" : ""}`}
